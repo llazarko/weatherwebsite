@@ -1,0 +1,280 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            transition: background 1.5s ease;
+        }
+
+        /* Default background (sunny) */
+        body.default {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+        }
+
+        /* Sunny background */
+        body.sunny {
+            background-image: url(Sunny\ background.jpg);
+            height: 100%; /* Sets the height to 100% of the viewport height */
+            width: auto;  /* Sets the width to 100% of the viewport width */
+            margin: 0;     /* Removes default browser margin */
+            padding: 0;    /* Removes default browser padding */
+            background-size: cover; /* Scales the image to cover the entire element, potentially cropping */
+            background-repeat: no-repeat;
+        }
+
+        /* Cloudy background */
+        body.cloudy {
+            height: 100%; /* Sets the height to 100% of the viewport height */
+            width: auto;  /* Sets the width to 100% of the viewport width */
+            margin: 0;     /* Removes default browser margin */
+            padding: 0;    /* Removes default browser padding */
+            background-image: url('Cloudy\ background.jpg'); /* Specifies the background image */
+            background-size: cover; /* Scales the image to cover the entire element, potentially cropping */
+            background-repeat: no-repeat;
+        }
+
+        /* Rainy background */
+        body.rainy {
+            background-image: url(Rainy\ background.jpg);
+            height: 100%; /* Sets the height to 100% of the viewport height */
+            width: auto;  /* Sets the width to 100% of the viewport width */
+            margin: 0;     /* Removes default browser margin */
+            padding: 0;    /* Removes default browser padding */
+            background-size: cover; /* Scales the image to cover the entire element, potentially cropping */
+            background-repeat: no-repeat;
+        }
+
+        /* Snowy background */
+        body.snowy {
+            background-image: url(Snowy.webp);
+            height: 100%; /* Sets the height to 100% of the viewport height */
+            width: auto;  /* Sets the width to 100% of the viewport width */
+            margin: 0;     /* Removes default browser margin */
+            padding: 0;    /* Removes default browser padding */
+            background-size: cover; /* Scales the image to cover the entire element, potentially cropping */
+            background-repeat: no-repeat;
+        }
+
+        /* Stormy background */
+        body.stormy {
+            background-image: url(Stormy.jpg);
+            height: 100%; /* Sets the height to 100% of the viewport height */
+            width: auto;  /* Sets the width to 100% of the viewport width */
+            margin: 0;     /* Removes default browser margin */
+            padding: 0;    /* Removes default browser padding */
+            background-size: cover; /* Scales the image to cover the entire element, potentially cropping */
+            background-repeat: no-repeat;
+        }
+
+        /* Night background */
+        body.night {
+            background-image: url(Night.jpg);
+            height: 100%; /* Sets the height to 100% of the viewport height */
+            width: auto;  /* Sets the width to 100% of the viewport width */
+            margin: 0;     /* Removes default browser margin */
+            padding: 0;    /* Removes default browser padding */
+            background-size: cover; /* Scales the image to cover the entire element, potentially cropping */
+            background-repeat: no-repeat;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            display: flex;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            outline: none;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .search-box button {
+            padding: 0 25px;
+            border: none;
+            background: #2d3748;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #4a5568;
+        }
+
+        .weather-display {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+
+        .current-weather {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .weather-main {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .weather-icon {
+            font-size: 5rem;
+            color: #ffd700;
+        }
+
+        .temperature {
+            font-size: 4rem;
+            font-weight: 700;
+        }
+
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .detail-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .detail-card i {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #a0e7fd;
+        }
+
+        .forecast {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .forecast-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .forecast-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .forecast-day {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .forecast-icon {
+            font-size: 2.5rem;
+            margin: 10px 0;
+            color: #ffd700;
+        }
+
+        .forecast-temp {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .error-message {
+            background: rgba(255, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+
+        .loading i {
+            font-size: 2rem;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .current-weather {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .weather-main {
+                margin-bottom: 20px;
+            }
+            
+            .temperature {
+                font-size: 3rem;
+            }
+        }
